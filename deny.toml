@@ -1,0 +1,33 @@
+# cargo deny check licenses, for the connector at the root, every crate under
+# examples/ and the hook under hook/. Run locally with scripts/ci.sh licenses;
+# .github/workflows/license-review.yml runs the same check.
+
+[graph]
+all-features = true
+
+[licenses]
+# Permissive licences only: everything here can ship inside an Apache-2.0
+# crate. A new permissive OSI licence gets a comment naming the crate. Code
+# you write from this template is yours to license as you like: change the
+# list to suit your licence.
+allow = [
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CC0-1.0",
+    "CDLA-Permissive-2.0",
+    "ISC",
+    "MIT",
+    "MIT-0",
+    "Unicode-3.0",
+    "Zlib",
+]
+confidence-threshold = 0.9
+# The allowlist is the policy, not what the Cargo.lock files use today.
+unused-allowed-license = "allow"
+
+[licenses.private]
+# The crates here are not published to a registry.
+ignore = true
