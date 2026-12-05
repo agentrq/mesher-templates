@@ -1,22 +1,27 @@
-# mesher connector template
+# mesher templates
 
-A starting point for a [mesher](https://mesher.sh) connector: a WebAssembly
-component, written in Rust with
-[`mesher-sdk`](https://github.com/agentrq/mesher-sdks), that mesher serves
-as an MCP server and a CLI. Once it is pushed and tagged, anyone can install
-it from mesher's **Discover** tab.
+Starting points for [mesher](https://mesher.sh), written in Rust with
+[agentrq/mesher-sdks](https://github.com/agentrq/mesher-sdks):
+
+- **A connector** (the repository root): a WebAssembly component that
+  mesher serves as an MCP server and a CLI. Once it is pushed and tagged,
+  anyone can install it from mesher's **Discover** tab.
+- **A hook** ([`hook/`](hook)): a WebAssembly command that turns a webhook
+  from an outside service into events, which a route sends to a tool. The
+  same `.wasm` runs on mesher and [AgentRQ](https://agentrq.com). See
+  [A hook](#a-hook).
 
 The repository root holds one connector, `my-connector`: one tool, one
 resource and one prompt, with no network. `examples/` has one example for
 each kind of connector mesher supports. They build and test in CI, but are
 never released or listed in the catalog.
 
-## Quick start
+## Quick start: a connector
 
 1. **Use this template** (the green button on GitHub), or:
 
    ```sh
-   gh repo create my-org/my-crm --public --template agentrq/mesher-connector-template --clone
+   gh repo create my-org/my-crm --public --template agentrq/mesher-templates --clone
    cd my-crm
    ```
 
@@ -46,7 +51,7 @@ never released or listed in the catalog.
    toolchain and the `wasm32-wasip2` target from `rust-toolchain.toml`.
 
    ```sh
-   scripts/ci.sh                      # fmt, clippy, tests, wasm build, for every crate
+   scripts/ci.sh                      # fmt, clippy, tests, wasm build, for every crate (hook/ too)
    mesher install target/wasm32-wasip2/release/my_crm.wasm
    mesher my-crm tools                # its tools
    mesher my-crm tools greet -b '{"name":"Ada"}'
@@ -74,8 +79,67 @@ never released or listed in the catalog.
    are cached until 01:00 UTC). Private ones show on Discover › **Private**
    for people whose GitHub account can see them.
 
-You can drop `examples/` once you don't need it: `scripts/ci.sh` checks
-whatever is there.
+You can drop `examples/` and `hook/` once you don't need them:
+`scripts/ci.sh` checks whatever is there.
+
+## A hook
+
+[`hook/`](hook) is a hook, `my-hook`, for a deploy service's webhook: it
+checks the `X-Signature-256` HMAC of the body against the registration's
+webhook secret, and writes `deploy.succeeded` or `deploy.failed` for the
+environments the registration watches, with a key against duplicates, a
+one-line subject and answers an agent would ask for. Replace the request it
+reads and the events it writes with your service's.
+
+A hook is a `wasm32-wasip1` command a host runs for each request, built on
+[`mesher-hook-sdk`](https://github.com/agentrq/mesher-sdks/tree/main/crates/mesher-hook-sdk).
+It has no network, files or environment, 32 MiB of memory and 250 ms:
+
+- `my-hook manifest` prints what it is: its name, version, icon, the inputs
+  a registration gives it (at least one required secret, which it must
+  check) and the events it writes.
+- `my-hook handle` reads one request on stdin and prints whether it is
+  genuine and the events it stands for.
+
+`src/lib.rs` holds both as functions, tested on the host; `src/main.rs` is
+the one line that runs them. The format is described in
+[docs/HOOKS.md](https://github.com/agentrq/mesher/blob/main/docs/HOOKS.md).
+
+1. **Name it.** The name is a lowercase letter, then up to 63 lowercase
+   letters, digits or `-`; the manifest takes the package's:
+
+   ```sh
+   name=my-deploys
+   sed -i "s/my-hook/$name/g; s/my_hook/${name//-/_}/g" hook/Cargo.toml hook/src/*.rs hook/tests/*.rs
+   (cd hook && cargo generate-lockfile)
+   ```
+
+   Swap `hook/icon.svg` for your service's.
+
+2. **Check it.**
+
+   ```sh
+   scripts/ci.sh                      # hook/ is checked with the rest
+   cargo build --release --target wasm32-wasip1 --manifest-path hook/Cargo.toml
+   ```
+
+3. **Add it.** Upload `hook/target/wasm32-wasip1/release/my-hook.wasm` in
+   mesher (**Hooks → Modules → Add module**) or AgentRQ, register it with its
+   webhook secret, and give the service the registration's URL.
+
+4. **Publish it.** Bump `version` in `hook/Cargo.toml` and push a
+   `hook-v<version>` tag: `.github/workflows/release.yml` tests and builds
+   the hook, checks the tag against the version, and creates a release with
+   `<name>.wasm`.
+
+   ```sh
+   git tag hook-v0.1.0 && git push origin hook-v0.1.0
+   ```
+
+For real hooks (GitHub, Jira and Sentry), see
+[agentrq/mesher-hooks](https://github.com/agentrq/mesher-hooks); the
+`generic` hook mesher has built in is in
+[agentrq/mesher-sdks](https://github.com/agentrq/mesher-sdks/tree/main/hooks/generic).
 
 ## Examples
 

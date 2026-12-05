@@ -1,30 +1,39 @@
 #!/usr/bin/env bash
-# Runs the checks CI runs, for the connector at the root and every crate
-# under examples/:
+# Runs the checks CI runs, for the connector at the root, every crate under
+# examples/ and the hook under hook/:
 #
 #   scripts/ci.sh [fmt|clippy|test|build]...   (no job: all of them)
 #
-# fmt: cargo fmt --check. clippy: on the host and on wasm32-wasip2, warnings
-# are errors. test: cargo test on the host. build: the wasm32-wasip2 release
-# build, which also checks manifest.json (mesher_sdk::manifest! fails the
-# build on a broken manifest). Every crate shares one target directory.
+# fmt: cargo fmt --check. clippy: on the host and on the crate's wasm target,
+# warnings are errors. test: cargo test on the host. build: the release build
+# for that target, which for a connector also checks manifest.json
+# (mesher_sdk::manifest! fails the build on a broken manifest). Connectors
+# are wasm32-wasip2 components; a hook (a crate on mesher-hook-sdk) is a
+# wasm32-wasip1 command. Every crate shares one target directory.
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/target}"
 
 crates=(.)
-for manifest in examples/*/Cargo.toml; do
+for manifest in examples/*/Cargo.toml hook/Cargo.toml; do
   [ -f "$manifest" ] && crates+=("$(dirname "$manifest")")
 done
 
-# each <subcommand> [args...]: runs it for every crate.
+# target <crate>: the wasm target it builds for.
+target() {
+  if grep -q '^mesher-hook-sdk' "$1/Cargo.toml"; then echo wasm32-wasip1; else echo wasm32-wasip2; fi
+}
+
+# each <subcommand> [args...]: runs it for every crate; {target} in args is
+# the crate's wasm target.
 each() {
-  local command="$1"
+  local command="$1" crate
   shift
   for crate in "${crates[@]}"; do
-    echo "== $crate: cargo $command $*" >&2
-    cargo "$command" --manifest-path "$crate/Cargo.toml" "$@"
+    local args=("${@//\{target\}/$(target "$crate")}")
+    echo "== $crate: cargo $command ${args[*]}" >&2
+    cargo "$command" --manifest-path "$crate/Cargo.toml" "${args[@]}"
   done
 }
 
@@ -33,10 +42,10 @@ job() {
     fmt) each fmt --check ;;
     clippy)
       each clippy --locked --all-targets -- -D warnings
-      each clippy --locked --target wasm32-wasip2 -- -D warnings
+      each clippy --locked --target '{target}' -- -D warnings
       ;;
     test) each test --locked ;;
-    build) each build --locked --release --target wasm32-wasip2 ;;
+    build) each build --locked --release --target '{target}' ;;
     *) echo "unknown job $1: use fmt, clippy, test or build" >&2; exit 2 ;;
   esac
 }
