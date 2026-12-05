@@ -1,7 +1,7 @@
 version: 2
 updates:
   - package-ecosystem: cargo
-    directories: ["/", "/examples/*"]
+    directories: ["/", "/examples/*", "/hook"]
     schedule:
       interval: weekly
     groups:

@@ -3,10 +3,11 @@ name: Release
 # Push a tag that matches manifest.json's version (v0.1.0 for "0.1.0") to
 # publish the connector at the repository root: the release carries
 # <manifest name>.wasm, the one asset installs take from the latest release.
-# examples/ are never released.
+# Push hook-v0.1.0 (hook/Cargo.toml's version) to publish the hook under
+# hook/ as <name>.wasm instead. examples/ are never released.
 on:
   push:
-    tags: ["v*"]
+    tags: ["v*", "hook-v*"]
 
 permissions:
   contents: write
@@ -16,6 +17,7 @@ env:
 
 jobs:
   release:
+    if: startsWith(github.ref_name, 'v')
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -39,3 +41,20 @@ jobs:
             *" meshersh-connector "*) ;;
             *) echo "::warning::Released, but Discover lists this repository only with the meshersh-connector topic: gh repo edit --add-topic meshersh-connector" ;;
           esac
+
+  hook:
+    if: startsWith(github.ref_name, 'hook-v')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install
+      - name: Test on the host
+        run: cargo test --locked --manifest-path hook/Cargo.toml
+      - name: Build the command
+        run: cargo build --locked --release --target wasm32-wasip1 --manifest-path hook/Cargo.toml
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          asset=$(scripts/release-hook.sh "$GITHUB_REF_NAME")
+          gh release create "$GITHUB_REF_NAME" "$asset" --title "$GITHUB_REF_NAME" --generate-notes
