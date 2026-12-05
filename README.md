@@ -58,6 +58,9 @@ never released or listed in the catalog.
    ```
 
    CI runs the same script on every push and pull request.
+   `scripts/ci.sh licenses` (with `cargo-deny` installed) checks that every
+   dependency has a licence [`deny.toml`](deny.toml) allows; the *Licence
+   review* workflow runs it too.
 
 5. **Publish it.** Add the catalog topic once, since "Use this template"
    doesn't copy topics:
