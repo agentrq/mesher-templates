@@ -113,7 +113,7 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 [[package]]
 name = "mesher-hook-sdk"
 version = "0.1.0"
-source = "git+https://github.com/agentrq/mesher-sdks#efafb697868a92de5ddc601340982dfded959a9b"
+source = "git+https://github.com/agentrq/mesher-sdks#f9c97648ce5ce43446d3007baed40bdd4d400f52"
 dependencies = [
  "base64",
  "hmac",
