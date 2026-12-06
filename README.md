@@ -38,7 +38,11 @@ never released or listed in the catalog.
 
    Then set `title`, `description`, `instructions` and `icons` in
    `manifest.json`. The public catalog lists only connectors that have
-   `instructions`.
+   `instructions`. File it: set `group` and `category`, one slug each from
+   the [table](https://github.com/agentrq/mesher/blob/main/docs/manifest.md#groups-and-categories)
+   (such as `sales-marketing` and `crm`), in `manifest.json` and in the
+   root `mesher-manifest.json`, the index the catalog reads. A repository
+   without that index is not listed.
 
 3. **Write it.** Declare each tool in `manifest.json` and implement it in
    `src/lib.rs`. To start from an example that fits better, copy its
@@ -71,15 +75,16 @@ never released or listed in the catalog.
    gh repo edit --add-topic mesher-connector
    ```
 
-   Then bump `version` in `manifest.json` and tag it:
+   Then bump `version` in `manifest.json` and tag it `<name>-v<version>`:
 
    ```sh
-   git tag v0.1.0 && git push origin v0.1.0
+   git tag my-crm-v0.1.0 && git push origin my-crm-v0.1.0
    ```
 
    `.github/workflows/release.yml` tests and builds the connector, checks
-   that the tag matches the manifest version, and creates a release with
-   `<name>.wasm`. Installs take that asset from the latest release. Public
+   that the tag matches the manifest's name and version, and creates a
+   release with `<name>.wasm`. Installs take that asset from the
+   connector's newest `<name>-v<version>` release. Public
    repositories show on Discover › **Public** the next day (search results
    are cached until 01:00 UTC). Private ones show on Discover › **Private**
    for people whose GitHub account can see them.
@@ -158,7 +163,7 @@ For real hooks (GitHub, Jira and Sentry), see
 | [machine-tools](examples/machine-tools) | Machine tools | `permissions.commands`: `ffmpeg` as a command line and the `obscura` browser as an MCP server, through `mesher_sdk::machine` |
 | [skills](examples/skills) | Agent Skills | `"skills": true` and `mesher_sdk::skills!`: a `SKILL.md` and its references served with the tools |
 | [remote](examples/remote) | Remote MCP server | `remote-connector.json` that lists an existing MCP server (`https://mcp.agentrq.com/mcp`) with no code |
-| [multi](examples/multi) | Several connectors in one repository | `mesher-manifest.json`, an index with a bundle |
+| [multi](examples/multi) | Several connectors in one repository | `mesher-manifest.json`, an index of two category indexes and a bundle |
 
 Files and machine tools are off on a mesher server until its operator turns
 them on (`MESHER_FS_ACCESS`, `MESHER_COMMANDS_ACCESS`), and each install
@@ -168,20 +173,23 @@ asks the user (`--allow-fs`, `--allow-commands`).
 
 To list a server that already exists, nothing is built. In a repository of
 its own, put [`examples/remote/remote-connector.json`](examples/remote/remote-connector.json)
-at the root with your server's `url` (and optionally `name`, `title`,
-`description`), then add the `mesher-remote-connector` topic. It shows on
+at the root with your server's `url`, `group` and `category` (and
+optionally `name`, `title`, `description`), then add the
+`mesher-remote-connector` topic. It shows on
 Discover › **Remote MCP**. Anyone can also skip the catalog:
 `mesher install https://mcp.agentrq.com/mcp`.
 
 ### Several connectors in one repository
 
-Move each connector to a folder of its own (such as `connectors/<name>/`)
-and put a `mesher-manifest.json` like
-[`examples/multi/mesher-manifest.json`](examples/multi/mesher-manifest.json)
-at the root. It lists each connector's `manifest.json` by its
-repository-relative path, and optionally `bundles` that install several
-connectors together. Each release then needs one `<name>.wasm` per
-connector. For a real repository with several connectors, a bundle and
+Move each connector to a folder of its own,
+`connectors/<group>/<category>/<name>/`, and put a `mesher-manifest.json`
+like [`examples/multi/mesher-manifest.json`](examples/multi/mesher-manifest.json)
+at the root. It links to one category index per category, such as
+[`examples/multi/email.json`](examples/multi/email.json), which lists each
+connector's `manifest.json` by its repository-relative path; the root
+optionally adds `bundles` that install several connectors together. Release
+each connector on its own under its `<name>-v<version>` tag, with one
+`<name>.wasm`. For a real repository with several connectors, a bundle and
 remote MCP servers, see
 [agentrq/mesher-connectors](https://github.com/agentrq/mesher-connectors).
 

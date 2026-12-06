@@ -3,6 +3,8 @@
   "manifestVersion": 1,
   "mcpVersion": "2026-07-28",
   "name": "example-skills",
+  "group": "utilities",
+  "category": "utilities",
   "title": "Skills example",
   "version": "0.1.0",
   "description": "A connector that ships an Agent Skill with its tool: the skill tells the model when and how to use it.",
