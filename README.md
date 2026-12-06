@@ -66,7 +66,7 @@ never released or listed in the catalog.
    doesn't copy topics:
 
    ```sh
-   gh repo edit --add-topic meshersh-connector
+   gh repo edit --add-topic mesher-connector
    ```
 
    Then bump `version` in `manifest.json` and tag it:
@@ -167,7 +167,7 @@ asks the user (`--allow-fs`, `--allow-commands`).
 To list a server that already exists, nothing is built. In a repository of
 its own, put [`examples/remote/remote-connector.json`](examples/remote/remote-connector.json)
 at the root with your server's `url` (and optionally `name`, `title`,
-`description`), then add the `meshersh-remote-connector` topic. It shows on
+`description`), then add the `mesher-remote-connector` topic. It shows on
 Discover › **Remote MCP**. Anyone can also skip the catalog:
 `mesher install https://mcp.agentrq.com/mcp`.
 
