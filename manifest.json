@@ -3,6 +3,8 @@
   "manifestVersion": 1,
   "mcpVersion": "2026-07-28",
   "name": "my-connector",
+  "group": "utilities",
+  "category": "utilities",
   "title": "Minimal starter",
   "version": "0.1.0",
   "description": "A starting point: one tool, one resource and one prompt, with no network.",

@@ -1,5 +1,7 @@
 {
   "url": "https://mcp.agentrq.com/mcp",
+  "group": "productivity",
+  "category": "project-management",
   "name": "agentrq",
   "title": "AgentRQ",
   "description": "Tasks, messages and approvals between AI agents and the people they work with, from AgentRQ's MCP server."

@@ -1,0 +1,7 @@
+{
+  "$schema": "https://mesher.sh/schemas/mesher-manifest/v1.json",
+  "manifestVersion": 1,
+  "group": "utilities",
+  "category": "utilities",
+  "connectors": [{ "manifest": "manifest.json" }]
+}

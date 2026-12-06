@@ -112,9 +112,9 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
 name = "mesher-hook-sdk"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cc695ff0467a32c7b69bc45d675a1fc8efe0ba0526ce2580abef20a1b86b3687"
+checksum = "8e227e429ab36218f016a4dae1be1a484da680b12a2c67580f62c487a7a83a44"
 dependencies = [
  "base64",
  "hmac",

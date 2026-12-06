@@ -3,6 +3,8 @@
   "manifestVersion": 1,
   "mcpVersion": "2026-07-28",
   "name": "example-api-key",
+  "group": "utilities",
+  "category": "utilities",
   "title": "API key starter",
   "version": "0.1.0",
   "description": "A starting point for a REST API with a key the host injects as a header.",

@@ -3,6 +3,8 @@
   "manifestVersion": 1,
   "mcpVersion": "2026-07-28",
   "name": "example-workflow",
+  "group": "productivity",
+  "category": "automation",
   "title": "Workflow starter",
   "version": "0.1.0",
   "description": "A starting point for a workflow: it asks the time connector what time it is, greets with the answer, and falls back to a plain message if that fails.",

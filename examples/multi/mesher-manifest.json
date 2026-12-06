@@ -1,9 +1,9 @@
 {
   "$schema": "https://mesher.sh/schemas/mesher-manifest/v1.json",
   "manifestVersion": 1,
-  "connectors": [
-    { "manifest": "examples/api-key/manifest.json" },
-    { "manifest": "examples/oauth2/manifest.json" }
+  "categories": [
+    { "group": "utilities", "category": "utilities", "index": "examples/multi/utilities.json" },
+    { "group": "productivity", "category": "email", "index": "examples/multi/email.json" }
   ],
   "bundles": [
     {

@@ -3,6 +3,8 @@
   "manifestVersion": 1,
   "mcpVersion": "2026-07-28",
   "name": "example-files",
+  "group": "productivity",
+  "category": "documents",
   "title": "Files example (notes)",
   "version": "0.1.0",
   "description": "Keeps notes as files in its own directory on the host. Makes no network calls.",
