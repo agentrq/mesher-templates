@@ -38,8 +38,9 @@ jobs:
         run: |
           topics=$(gh repo view "$GITHUB_REPOSITORY" --json repositoryTopics --jq '[.repositoryTopics[]?.name] | join(" ")')
           case " $topics " in
-            *" meshersh-connector "*) ;;
-            *) echo "::warning::Released, but Discover lists this repository only with the meshersh-connector topic: gh repo edit --add-topic meshersh-connector" ;;
+            *" mesher-connector "*) ;;
+            *" meshersh-connector "*) echo "::warning::Released. Discover lists the former meshersh-connector topic for one release only: gh repo edit --add-topic mesher-connector --remove-topic meshersh-connector" ;;
+            *) echo "::warning::Released, but Discover lists this repository only with the mesher-connector topic: gh repo edit --add-topic mesher-connector" ;;
           esac
 
   hook:
