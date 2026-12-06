@@ -1,7 +1,9 @@
 # mesher templates
 
-Starting points for [mesher](https://mesher.sh), written in Rust with
-[agentrq/mesher-sdks](https://github.com/agentrq/mesher-sdks):
+Starting points for [mesher](https://mesher.sh), written in Rust with the
+SDKs from [agentrq/mesher-sdks](https://github.com/agentrq/mesher-sdks),
+on crates.io as [`mesher-sdk`](https://crates.io/crates/mesher-sdk) and
+[`mesher-hook-sdk`](https://crates.io/crates/mesher-hook-sdk):
 
 - **A connector** (the repository root): a WebAssembly component that
   mesher serves as an MCP server and a CLI. Once it is pushed and tagged,
@@ -95,7 +97,7 @@ one-line subject and answers an agent would ask for. Replace the request it
 reads and the events it writes with your service's.
 
 A hook is a `wasm32-wasip1` command a host runs for each request, built on
-[`mesher-hook-sdk`](https://github.com/agentrq/mesher-sdks/tree/main/crates/mesher-hook-sdk).
+[`mesher-hook-sdk`](https://docs.rs/mesher-hook-sdk).
 It has no network, files or environment, 32 MiB of memory and 250 ms:
 
 - `my-hook manifest` prints what it is: its name, version, icon, the inputs
