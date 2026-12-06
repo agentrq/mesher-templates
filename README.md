@@ -181,9 +181,9 @@ and put a `mesher-manifest.json` like
 at the root. It lists each connector's `manifest.json` by its
 repository-relative path, and optionally `bundles` that install several
 connectors together. Each release then needs one `<name>.wasm` per
-connector. For a real repository with many connectors (Gmail, Drive,
-GitHub, Notion and more), see
-[agentrq/agentrq-os-connectors](https://github.com/agentrq/agentrq-os-connectors).
+connector. For a real repository with several connectors, a bundle and
+remote MCP servers, see
+[agentrq/mesher-connectors](https://github.com/agentrq/mesher-connectors).
 
 ## With Claude Code
 
