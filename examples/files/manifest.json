@@ -7,6 +7,7 @@
   "category": "documents",
   "title": "Files example (notes)",
   "version": "0.1.0",
+  "icons": [{ "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNiIgZmlsbD0iIzRmNDZlNSIvPjxwYXRoIGQ9Ik05IDV2NE0xNSA1djRNNyA5aDEwdjNhNSA1IDAgMCAxLTEwIDB6TTEyIDE3djMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=", "mimeType": "image/svg+xml", "sizes": ["any"] }],
   "description": "Keeps notes as files in its own directory on the host. Makes no network calls.",
   "instructions": "Save a note with save, read it back with read, and see every note with list. Notes are plain text, named with letters, digits, '.', '-' and '_'.",
   "permissions": { "fs": { "access": "readwrite" } },
