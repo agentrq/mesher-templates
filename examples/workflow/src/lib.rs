@@ -6,7 +6,9 @@
 //! the manifest, `Err` the error path. Each says what to call next (the
 //! host makes the calls, in parallel if there are several, and gives each
 //! result to the step named in `then`) or ends the branch with a value. A
-//! workflow has no network: it only handles results.
+//! workflow has no network: it only handles results. Either path may say
+//! what the step did in a line for people (`.summary(…)`): the run shows
+//! it beside its status, such as `7 rows imported` or why it failed.
 //!
 //! `retries` in a step's manifest entry (here 1, at most 3) makes a call the
 //! step asked for again when it fails, after one second, two and four, before
@@ -49,16 +51,18 @@ fn fetch(step: Step) -> StepResult {
 #[allow(clippy::needless_pass_by_value, clippy::unnecessary_wraps)]
 fn greet(step: Step) -> StepResult {
     let time = step.result["iso"].as_str().unwrap_or("now");
-    Ok(Next::done(
-        json!({"greeting": format!("Hello! It is {time}.")}),
-    ))
+    Ok(
+        Next::done(json!({"greeting": format!("Hello! It is {time}.")}))
+            .summary(format!("Greeted with the time: {time}")),
+    )
 }
 
 /// The call failed: the error path got its message.
 #[allow(clippy::needless_pass_by_value, clippy::unnecessary_wraps)]
 fn fallback(step: Step) -> StepResult {
     let why = step.error.unwrap_or_default();
-    Ok(Next::done(json!({"greeting": "Hello!", "note": why})))
+    Ok(Next::done(json!({"greeting": "Hello!", "note": why}))
+        .summary("Greeted without the time: the time connector failed"))
 }
 
 #[cfg(test)]
@@ -101,8 +105,16 @@ mod tests {
             out["done"]["greeting"],
             "Hello! It is 2026-10-10T12:00:00Z."
         );
+        assert_eq!(
+            out["summary"],
+            "Greeted with the time: 2026-10-10T12:00:00Z"
+        );
         let out = run("fallback", Value::Null, Some("no clock"));
         assert_eq!(out["done"]["note"], "no clock");
+        assert_eq!(
+            out["summary"],
+            "Greeted without the time: the time connector failed"
+        );
         assert_eq!(
             run("greet", json!({}), None)["done"]["greeting"],
             "Hello! It is now."
