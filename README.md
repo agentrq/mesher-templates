@@ -37,8 +37,10 @@ never released or listed in the catalog.
    ```
 
    Then set `title`, `description`, `instructions` and `icons` in
-   `manifest.json`. The public catalog lists only connectors that have
-   `instructions`. File it: set `group` and `category`, one slug each from
+   `manifest.json`. A connector needs at least one `data:` icon: a PNG
+   (16 to 1024 px a side, metadata stripped) or a plain SVG, at most 64 KiB.
+   mesher does not fetch a component's `https:` icons. The public catalog
+   lists only connectors that have `instructions`. File it: set `group` and `category`, one slug each from
    the [table](https://github.com/agentrq/mesher/blob/main/docs/manifest.md#groups-and-categories)
    (such as `sales-marketing` and `crm`), in `manifest.json` and in the
    root `mesher-manifest.json`, the index the catalog reads. A repository
@@ -173,8 +175,10 @@ asks the user (`--allow-fs`, `--allow-commands`).
 
 To list a server that already exists, nothing is built. In a repository of
 its own, put [`examples/remote/remote-connector.json`](examples/remote/remote-connector.json)
-at the root with your server's `url`, `group` and `category` (and
-optionally `name`, `title`, `description`), then add the
+at the root with your server's `url`, `group`, `category` and `icons`
+(1 to 8; an `https:` URL or a `data:` URI each, a PNG or a plain SVG,
+which mesher checks when it installs the server), and optionally `name`,
+`title` and `description`. Then add the
 `mesher-remote-connector` topic. It shows on
 Discover › **Remote MCP**. Anyone can also skip the catalog:
 `mesher install https://mcp.agentrq.com/mcp`.
